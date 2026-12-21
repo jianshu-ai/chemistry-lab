@@ -3,7 +3,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fafaf9">
-<title>中学化学实验室 · 简叔的科学课</title>
+<title>简叔的中学化学实验室</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEzIiBmaWxsPSIjRkE2MTI1Ii8+CjxnIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjYiPgo8cGF0aCBkPSJNMTYgOWgxMk0xOCA5djlMOS44IDMxYTMgMyAwIDAgMCAyLjYgNC41aDE5LjJhMyAzIDAgMCAwIDIuNi00LjVMMjYgMThWOSIvPgo8cGF0aCBkPSJNMTUgMjRjNS0zIDkgMyAxNCAwIi8+PC9nPgo8ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMjEiIGN5PSIyOCIgcj0iMS42NSIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iMzEiIHI9IjEuMjUiLz48Y2lyY2xlIGN4PSIzMi41IiBjeT0iMTUiIHI9IjEuOSIvPjxjaXJjbGUgY3g9IjM1LjUiIGN5PSIxMCIgcj0iMS4xNSIvPjwvZz48L3N2Zz4K" type="image/svg+xml">
 <style>:root{--accent:#f56527;--accent-text:#d95116;--peach:#fff1e8;--ink:#21242a;--muted:#737985;--line:#e6e7ea;--ground:#f7f8fa;--side:clamp(260px,20vw,310px);--gap:clamp(16px,1.55vw,28px);--head:72px;--inset:clamp(20px,2.15vw,44px)}
 *{box-sizing:border-box}
@@ -91,9 +91,25 @@ main{flex:1;padding:0 var(--inset) 0;min-width:0}
 .center,.right{min-width:0;display:flex;flex-direction:column;gap:var(--gap)}
 .card,#stage{border-radius:17px;overflow:hidden;box-shadow:0 2px 5px #21232d03}
 .card{background:white;padding:clamp(18px,1.55vw,28px);border:1px solid var(--line)}
-#stage{width:100%;aspect-ratio:1.61;background:#0b1821;color:white;isolation:isolate;position:relative;container-type:inline-size;user-select:none}
+#stage{width:100%;display:flex;flex-direction:column;aspect-ratio:auto;background:#0b1821;color:white;isolation:isolate;position:relative;container-type:inline-size;user-select:none}
+.stage-frame{position:relative;width:100%;aspect-ratio:1.61;overflow:hidden}
 #scene{width:100%;height:100%;object-fit:contain;display:block;cursor:pointer}
 #stage:fullscreen,#stage.expanded{position:fixed;inset:0;z-index:20;width:100vw;height:100dvh;border-radius:0}
+#stage:fullscreen .stage-frame,#stage.expanded .stage-frame{flex:1;min-height:0;aspect-ratio:auto}
+.safetyNote{display:flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;background:#fef3f2;color:#b42318;border-bottom:1px solid #fecdca;padding:6px 8px;font-size:13px;font-weight:600;line-height:1.4;text-align:center}
+.safetyNote svg{width:15px;height:15px;flex-shrink:0;color:#b42318}
+.safetyText{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px}
+.safetyText span{white-space:nowrap}
+@container(max-width:610px){.safetyNote{font-size:12px;padding:5px 8px;gap:5px}.safetyNote svg{width:14px;height:14px}}
+@container(max-width:340px){
+ .safetyNote{padding-inline:4px;gap:3px}
+ .safetyNote svg{width:12px;height:12px}
+ .safetyText span{white-space:normal;text-wrap:balance}
+}
+@media(min-width:666px){
+ #stage:fullscreen>.safetyNote,#stage.expanded>.safetyNote{font-size:clamp(14px,1.25vw,18px);line-height:1.5;padding:10px 16px}
+ #stage:is(:fullscreen,.expanded) .safetyText span{white-space:normal;text-wrap:balance}
+}
 #stage:fullscreen #scene,#stage.expanded #scene{object-fit:contain}
 .stage-top,#controls,#labels{position:absolute;inset:0;pointer-events:none}
 .stage-top{bottom:auto;padding:clamp(12px,2.8cqw,26px);align-items:center;background:linear-gradient(#05121c68,transparent)}
@@ -175,8 +191,10 @@ sub{font-size:.65em;line-height:0}
 .track .row{gap:6px;flex-wrap:wrap;justify-content:flex-start}
 .track span{font-size:13px}
 .track small{font-size:13px;color:#575e69}
-footer{text-align:center;font-size:12px;color:#818994;padding:24px 0}
-#table{margin-bottom:28px;padding:6px 22px}
+footer{text-align:center;font-size:12px;color:#818994;padding:24px 0 6px}
+.siteCredit{text-align:center;font-size:12px;color:#818994;padding:10px 0 24px;line-height:1.6}
+#demo:not([hidden])~.siteCredit{padding-top:6px}
+#table{margin-bottom:12px;padding:6px 22px}
 .tableRow{display:flex;border-bottom:1px solid var(--line);align-items:center;gap:12px}
 .tableRow:last-child{border:0}
 .entry{padding:16px 10px;gap:20px;border-radius:10px;flex:1}
@@ -219,13 +237,13 @@ body.present #present{color:var(--accent)}
  #equation{min-height:90px}.modes button{font-size:12px}.modes svg{width:15px}
  nav{gap:24px}nav button{font-size:14px}
  h2{font-size:16px}.search input{font-size:12px}
- #stage{aspect-ratio:1.52}
+ .stage-frame{aspect-ratio:1.52}
  #labels svg{transform:scale(1.05)}
 }
 @media(max-width:1120px) and (min-width:981px){
  .layout{display:block}.right{display:grid;grid-template-columns:minmax(0,1fr) 250px;margin-top:var(--gap)}
  .titlebar{gap:10px}.heading{gap:7px}
- #stage{aspect-ratio:1.68}#labels svg{transform:none}
+ .stage-frame{aspect-ratio:1.68}#labels svg{transform:none}
 }
 @media(max-width:980px){
  .mobile{display:inline-flex!important}
@@ -245,7 +263,7 @@ body.present #present{color:var(--accent)}
  :root{--inset:16px}
  .layout,body.present .layout{display:flex;flex-direction:column}
  .right{display:grid;grid-template-columns:minmax(0,1fr) 242px}
- #stage{aspect-ratio:1.6}
+ .stage-frame{aspect-ratio:1.6}
  #labels svg{transform:none}
  .heading h1{font-size:22px}
  .entry{gap:10px}.entry .caption{flex:0 0 32%}
@@ -264,7 +282,7 @@ body.present #present{color:var(--accent)}
  .pagination .border{padding:6px;border-radius:7px}
  .heading h1{font-size:18px}
  #save svg{width:18px}
- #stage{aspect-ratio:1.38}
+ .stage-frame{aspect-ratio:1.38}
  #labels svg{transform:scale(1.04)}
  .right{display:flex}
  .card,#stage{border-radius:13px}
@@ -296,7 +314,8 @@ body.present #present{color:var(--accent)}
 #stage.expanded #labels svg,#stage:fullscreen #labels svg{transform:none}
 #pair{margin-right:3px}
 #twin{width:min(1360px,95vw);max-height:96dvh;padding:21px;overscroll-behavior:contain}
-#pairGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:15px 0 10px}
+#twin>.safetyNote{position:sticky;top:0;z-index:5;background:#fef3f2;border:1px solid #fecdca;border-radius:9px;margin-top:12px}
+#pairGrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:12px 0 10px}
 .twinCol{min-width:0}
 .twinCol canvas{width:100%;display:block;border-radius:13px}
 .twinCol select{width:100%;font-size:15px;color:var(--ink);font-weight:550;padding:9px 30px 9px 9px;background:#f6f7f9;outline-color:var(--accent);border-radius:9px;border:1px solid var(--line);margin-bottom:14px;cursor:pointer}
@@ -311,6 +330,8 @@ body.present #present{color:var(--accent)}
 .syncNote{text-align:center;font-size:12px;color:var(--muted)}
 @media(max-width:1320px){#pair span{display:none}}
 @media(max-width:665px){
+ #twin>.safetyNote{font-size:12px;padding:5px 8px;gap:5px}
+ #twin>.safetyNote svg{width:14px;height:14px}
  #pairGrid{grid-template-columns:1fr;gap:10px}
  #twin{padding:12px;width:96vw}
  .twinCol canvas{max-height:24dvh;object-fit:contain;background:#0a121b}
@@ -489,6 +510,12 @@ canvas.thumb{object-fit:cover}
  #casePath>div>div{gap:4px}
  #casePath button,#casePath strong{font-size:12px;padding:5px 7px}
 }
+
+@media(max-width:360px){
+ #twin>.safetyNote{margin-inline:-6px;padding-inline:3px}
+ #twin>.safetyNote svg{display:none}
+ #twin .safetyText span{text-wrap:balance}
+}
 </style>
 <style>:root{--side:clamp(300px,23vw,344px)}
 #catalog .directory{padding:16px 14px 11px}
@@ -533,7 +560,7 @@ nav{gap:clamp(16px,1.6vw,32px)}
 #reading h2{margin-bottom:12px}
 .extraCase{display:grid;grid-template-columns:28% 1fr;gap:22px;margin-bottom:24px;line-height:1.75}
 .extraCase .casePic{border-radius:12px;min-height:148px}
-#extension{padding:26px 0}
+#extension{padding:26px 0 10px}
 #extension h1{margin-bottom:14px}
 .stories{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr));gap:16px;margin:15px 0}
 .story,.map article{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:block;text-align:left;white-space:normal}
@@ -559,7 +586,7 @@ nav{gap:clamp(16px,1.6vw,32px)}
 #reportBook #why{color:#0d7064;margin:10px 0}
 @media(max-height:640px){#catalog{overflow-y:auto}#catalog .items{flex:none;overflow:visible}}
 @media(max-width:1240px){nav{gap:16px}nav svg{display:none}}
-@media(min-width:666px) and (max-width:900px){nav{gap:10px}nav button{font-size:12px}.brand{font-size:16px}.brand img{width:26px}#help{display:none}}
+@media(min-width:666px) and (max-width:900px){header{padding:0 12px;gap:6px}nav{gap:8px}nav button{font-size:12px}.brand{font-size:15px;gap:5px}.brand img{width:24px;height:24px}#help{display:none}}
 @media(max-width:665px){nav{gap:0;justify-content:space-evenly}nav button{font-size:clamp(11px,3.2vw,13px);padding:0}nav svg{display:none!important}#quick button{padding:6px 9px}#quick small{margin-left:0}.extraCase{grid-template-columns:1fr}.extraCase .casePic{aspect-ratio:1.63}.heading h1{white-space:normal;line-height:1.36}.heading{min-width:0}.titlebar .heading .tag{display:none}#reportBook{padding:0 15px 18px}.stories{grid-template-columns:1fr 1fr;gap:9px}.story span+span{padding:10px}.story strong{font-size:14px}.story small{font-size:11px}.stories.map{grid-template-columns:1fr}#work .ceControls button{font-size:13px;padding:7px 9px}#equation{overflow-wrap:anywhere}.wide input{max-width:110px}}
 @media print{body:has(#reportBook[open])>:not(#reportBook){display:none!important}#reportBook[open]{position:static;max-height:none;width:auto;overflow:visible}#reportBook button{display:none}}
 .ceControls,#ceResult{display:flex;flex-wrap:wrap;align-items:center;gap:8px;overflow-wrap:anywhere}
@@ -590,7 +617,8 @@ nav{gap:clamp(16px,1.6vw,32px)}
 #openNav{width:auto;padding:0 6px;color:var(--accent-text);background:var(--peach);font-size:13px;border-radius:7px}
 @media(max-width:980px){#openNav:after{content:'目录'}#openNav svg{width:16px}#openNav{gap:3px}}
 @media(max-width:665px){#stage.ccOn{--room:80px!important}#stage.ccOn #subtitle{font-size:13px!important;line-height:1.45!important}#quick button{padding:6px 8px}.modes button{padding:4px 6px}#application .caseCopy{min-width:0}.extraCase{min-width:0}#equation:has(.moreEq){font-size:15px}.heading h1{font-size:17px}}
-@media(max-width:360px){.modes svg,.brand img{display:none}.modes button{font-size:11px}#toggleLabels{padding:0 4px}#controls .screenSwitch{padding:4px!important}#controls{gap:6px}#stage #modelStyle button{padding:4px 5px}}
+@media(max-width:440px){header{padding:0 10px 39px;gap:5px}.brand{font-size:15px;gap:5px}.brand img{width:24px;height:24px}.tools{gap:4px}}
+@media(max-width:360px){header{padding:0 8px 39px;gap:4px}#openNav{padding:0 5px;gap:2px;font-size:12px}#openNav svg{width:14px;height:14px}.brand{font-size:14px;gap:4px}.brand img{width:22px;height:22px}.tools{gap:2px}#help,#present{width:28px;height:28px}#help svg,#present svg{width:18px;height:18px}.safetyText span{white-space:normal}.modes svg{display:none}.modes button{font-size:11px}#toggleLabels{padding:0 4px}#controls .screenSwitch{padding:4px!important}#controls{gap:6px}#stage #modelStyle button{padding:4px 5px}}
 .right #work{margin-top:0}
 .right #work h2{font-size:16px}
 .right #work button{font-size:13px;white-space:normal;padding:7px 10px}
@@ -650,7 +678,7 @@ nav{gap:clamp(16px,1.6vw,32px)}
 <body>
 <header>
  <button id="openNav" class="small mobile" aria-label="展开实验目录" data-icon="Menu"></button>
- <button class="brand" id="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEzIiBmaWxsPSIjRkE2MTI1Ii8+CjxnIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjYiPgo8cGF0aCBkPSJNMTYgOWgxMk0xOCA5djlMOS44IDMxYTMgMyAwIDAgMCAyLjYgNC41aDE5LjJhMyAzIDAgMCAwIDIuNi00LjVMMjYgMThWOSIvPgo8cGF0aCBkPSJNMTUgMjRjNS0zIDkgMyAxNCAwIi8+PC9nPgo8ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMjEiIGN5PSIyOCIgcj0iMS42NSIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iMzEiIHI9IjEuMjUiLz48Y2lyY2xlIGN4PSIzMi41IiBjeT0iMTUiIHI9IjEuOSIvPjxjaXJjbGUgY3g9IjM1LjUiIGN5PSIxMCIgcj0iMS4xNSIvPjwvZz48L3N2Zz4K" alt="">中学化学实验室</button>
+ <button class="brand" id="home"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0NCIgZmlsbD0ibm9uZSI+CjxyZWN0IHdpZHRoPSI0NCIgaGVpZ2h0PSI0NCIgcng9IjEzIiBmaWxsPSIjRkE2MTI1Ii8+CjxnIHN0cm9rZT0id2hpdGUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyLjYiPgo8cGF0aCBkPSJNMTYgOWgxMk0xOCA5djlMOS44IDMxYTMgMyAwIDAgMCAyLjYgNC41aDE5LjJhMyAzIDAgMCAwIDIuNi00LjVMMjYgMThWOSIvPgo8cGF0aCBkPSJNMTUgMjRjNS0zIDkgMyAxNCAwIi8+PC9nPgo8ZyBmaWxsPSJ3aGl0ZSI+PGNpcmNsZSBjeD0iMjEiIGN5PSIyOCIgcj0iMS42NSIvPjxjaXJjbGUgY3g9IjI2IiBjeT0iMzEiIHI9IjEuMjUiLz48Y2lyY2xlIGN4PSIzMi41IiBjeT0iMTUiIHI9IjEuOSIvPjxjaXJjbGUgY3g9IjM1LjUiIGN5PSIxMCIgcj0iMS4xNSIvPjwvZz48L3N2Zz4K" alt="">简叔的中学化学实验室</button>
  <nav>
   <button data-view="lab" class="active"><i data-icon="FlaskConical"></i>实验台</button>
   <button data-view="map"><i data-icon="LayoutGrid"></i>知识地图</button>
@@ -686,6 +714,8 @@ nav{gap:clamp(16px,1.6vw,32px)}
   <div class="layout">
     <div class="center">
       <section id="stage">
+        <div class="safetyNote" role="note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div class="safetyText"><span>AI演示可能含有错误，请在老师家长指导下观看</span><span>化学实验有危险，没有实验老师指导请勿实际操作</span></div></div>
+        <div class="stage-frame">
         <canvas id="scene" width="1586" height="992" role="img" aria-label="反应现象模拟"></canvas>
         <div id="labels"></div>
         <div class="stage-top">
@@ -715,6 +745,7 @@ nav{gap:clamp(16px,1.6vw,32px)}
           <div id="speeds" hidden></div>
           <button id="listen" hidden aria-pressed="false" title="播放简叔讲解"></button>
           <button id="full" data-icon="Maximize" title="全屏（F）" aria-label="全屏切换"></button>
+        </div>
         </div>
       </section>
       <div id="quick"></div><section id="work" class="card" hidden></section>
@@ -758,9 +789,10 @@ nav{gap:clamp(16px,1.6vw,32px)}
  <div id="extension" hidden></div><div id="library" hidden><div class="titlebar"><h1 id="libTitle"></h1><span id="libCount"></span></div>
   <div id="caseFilters" role="group" aria-label="应用分类" hidden></div>
   <div class="card" id="table"></div></div>
+ <p class="siteCredit">@陪你玩AI的简叔</p>
 </main>
 </div>
-<dialog id="twin"><div class="row"><h2><i data-icon="ArrowLeftRight"></i>同屏对比</h2><button id="closeTwin" class="small" aria-label="关闭对比" data-icon="X"></button></div><div id="pairGrid"></div><div class="twinline"><button id="twinPlay" aria-label="播放对比" class="small" data-icon="Play"></button><button id="twinReset" class="small" aria-label="重置对比" data-icon="RotateCcw"></button><input type="range" id="twinRange" min="0" max="1000" value="0" aria-label="对比进度"><span id="twinTime"></span></div><div class="syncNote">同步展示反应阶段，演示时间不代表实际反应速率。</div></dialog>
+<dialog id="twin"><div class="row"><h2><i data-icon="ArrowLeftRight"></i>同屏对比</h2><button id="closeTwin" class="small" aria-label="关闭对比" data-icon="X"></button></div><div class="safetyNote" role="note"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div class="safetyText"><span>AI演示可能含有错误，请在老师家长指导下观看</span><span>化学实验有危险，没有实验老师指导请勿实际操作</span></div></div><div id="pairGrid"></div><div class="twinline"><button id="twinPlay" aria-label="播放对比" class="small" data-icon="Play"></button><button id="twinReset" class="small" aria-label="重置对比" data-icon="RotateCcw"></button><input type="range" id="twinRange" min="0" max="1000" value="0" aria-label="对比进度"><span id="twinTime"></span></div><div class="syncNote">同步展示反应阶段，演示时间不代表实际反应速率。</div></dialog>
 <dialog id="reportBook"></dialog><dialog id="guide"><div class="row"><h2>使用帮助</h2><button id="closeHelp" class="small" data-icon="X" aria-label="关闭"></button></div>
  <p>在同一个目录按主题、学段、学生必做筛选，也可搜编号、化学式、现象或用途。带有“动手做”的实验可以在同一画面操作和保存报告。技能与物性实验只呈现有意义的结构和原理，时间轴为教学示意。<br>从目录选取实验，点播放或拖动进度条。点击讲解中的任一阶段，可直接跳到对应画面。标准宏观演示默认开启「简叔讲解」。点播放就能边看边听，点「简叔讲解」可关闭或重新开启声音。拖动、暂停和变速都同步。切换到动手做、立体结构或其他条件时，简叔讲解会暂停。请将 voice 文件夹与本页放在一起。浏览器不支持或文件缺失时，可选择设备朗读。</p>
  <h3>从生活场景找反应</h3><p>点实验标题旁的「实际应用」或向下滚动，阅读场景、变化过程和观察提示。也可先打开「应用图鉴」，按用途筛选，或在目录里搜索“电路板”“果醋”“钢轨”。「原理对照」用课堂反应解释相似现象，具体工艺、物质和条件可能不同。配图均为生成的场景示意，外部阅读链接需要联网。</p>
@@ -4430,7 +4462,9 @@ window.Captions=(()=>{
  #controls .screenSwitch{border-radius:6px;padding:5px 7px;font-size:13px;line-height:1.05;border:1px solid #ffffff80;font-family:inherit;pointer-events:auto}
  #controls .screenSwitch[aria-pressed=true]{background:#eafaff;color:#093344;border-color:white;font-weight:650}
  #stage{--room:0px;--bottom:calc(3cqw + 49px)}
- #stage.ccOn{--room:clamp(55px,8vw,78px);box-sizing:content-box;padding-bottom:var(--room)}
+ #stage.ccOn{--room:clamp(55px,8vw,78px);box-sizing:border-box;padding-bottom:0}
+ #stage.ccOn:not(.expanded):not(:fullscreen) .stage-frame{box-sizing:content-box;padding-bottom:var(--room)}
+ #stage.ccOn.expanded .stage-frame,#stage.ccOn:fullscreen .stage-frame{box-sizing:border-box;padding-bottom:0;flex:1;min-height:0}
  #stage.ccOn:not(.expanded):not(:fullscreen) #scene{position:absolute;inset:0;width:100%;height:calc(100% - var(--room))}
  #stage.ccOn #labels{bottom:var(--room)}
  #stage.ccOn #modelTools{bottom:calc(var(--room) + 4cqw + 39px)}
@@ -8269,7 +8303,7 @@ function choose(r,keep=false){
  if(view!=='lab'){const restore3d=structure;structure=small=false;setView('lab');structure=restore3d}
  drawer(false);
  $('scene').setAttribute('tabindex','0');
- document.title=r.title+' · 中学化学实验室';
+ document.title=r.title+' · 简叔的中学化学实验室';
  $('title').textContent=r.title;$('reactionType').textContent=r.type;
  $('scene').setAttribute('aria-label',r.title+'的实验演示');
  $('main').scrollTop=0;renderList(true);renderInfo();renderChem(false);renderRelated();renderApplication(r);setMode(small,structure);
@@ -8347,7 +8381,7 @@ function renderInfo(){
  $('dye')?.remove();
  if(r.mode==='float'&&r.args[1]==='pink'){
    const b=document.createElement('button');b.id='dye';b.textContent=indicator?'已加酚酞':'未加酚酞';b.setAttribute('aria-pressed',indicator);b.title='对比有无酚酞的现象';
-   b.onclick=()=>{indicator=!indicator;phase=-1;renderInfo();draw()};$('stage').append(b);
+   b.onclick=()=>{indicator=!indicator;phase=-1;renderInfo();draw()};$('stage').querySelector('.stage-frame').append(b);
  }
 }
 function updateAnswer(){
